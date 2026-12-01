@@ -105,9 +105,8 @@ export default function RouteMap({ kid, route, setRoute, writingChoice, theme, o
             <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute', inset: 0 }} aria-hidden="true">
               {kid.subjects.map((s, i) => (
                 <g key={s.id}>
-                  <path d={strandPath(laneY(i), sx)} pathLength="1" className="strand" fill="none" stroke={colors[s.id]}
-                    strokeWidth={lit === s.id ? 6 : 4} strokeLinecap="round" strokeOpacity={lit && lit !== s.id ? 0.12 : 0.85}
-                    style={{ animationDelay: i * 0.06 + 's' }} />
+                  <path d={strandPath(laneY(i), sx)} className="strand" fill="none" stroke={colors[s.id]}
+                    strokeWidth={lit === s.id ? 6 : 4} strokeLinecap="round" strokeOpacity={lit && lit !== s.id ? 0.12 : 0.85} />
                   <path d={strandPath(laneY(i), sx)} fill="none" stroke="transparent" strokeWidth="22" style={{ cursor: 'pointer', pointerEvents: 'stroke' }}
                     onMouseEnter={() => setHover(s.id)} onMouseLeave={() => setHover(null)} onClick={() => setFocus(focus === s.id ? null : s.id)} />
                 </g>
@@ -121,7 +120,7 @@ export default function RouteMap({ kid, route, setRoute, writingChoice, theme, o
                 <button key={s.id + i} type="button" className={'node' + (dc ? ' dc' : '')} title={label}
                   onMouseEnter={() => setHover(s.id)} onMouseLeave={() => setHover(null)}
                   onClick={() => onInfo({ label, grade: GRADES[i] })}
-                  style={{ left: X(BX[i]) - 60, top: laneY(li) - 15, border: now ? '2px solid var(--orange)' : `1.5px solid ${colors[s.id]}`, background: dc ? colors[s.id] : undefined, opacity: dim ? 0.25 : 1, animationDelay: 0.3 + i * 0.05 + 's' }}>
+                  style={{ left: X(BX[i]) - 60, top: laneY(li) - 15, border: now ? '2px solid var(--orange)' : `1.5px solid ${colors[s.id]}`, background: dc ? colors[s.id] : undefined, opacity: dim ? 0.25 : 1 }}>
                   {label === 'Choose' ? 'Choose…' : label}
                 </button>
               );

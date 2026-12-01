@@ -40,7 +40,7 @@ export default function App() {
   return (
     <div className="app">
       {bar}
-      <main className="screen" key={parts.join('/') || 'home'} style={{ display: 'flex', flexDirection: 'column', gap: 'inherit' }}>
+      <main className="screen" style={{ display: 'flex', flexDirection: 'column', gap: 'inherit' }}>
         {body}
       </main>
       <InfoModal info={info} currentGrade={kidMeta ? kidMeta.grade : 5} onClose={closeInfo} />
