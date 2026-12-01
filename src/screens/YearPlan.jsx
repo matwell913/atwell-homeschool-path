@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { GRADES, ROUTES, subjectSteps } from '../data/kids.js';
 import { Step } from '../components/Shell.jsx';
 
 export default function YearPlan({ kid, route, setRoute, writingChoice, onInfo }) {
   const startYear = 2026;
+  const [hl, setHl] = useState(null);
   return (
     <>
       <div className="hero">
@@ -25,13 +27,15 @@ export default function YearPlan({ kid, route, setRoute, writingChoice, onInfo }
         <div className="plan">
           <div />
           {GRADES.map((g, i) => (
-            <div className="yr" key={g}><b>Gr {g}</b>{startYear + i}–{String(startYear + i + 1).slice(2)}</div>
+            <div className={'yr' + (hl && hl.c === i ? ' hl' : '')} key={g}><b>Gr {g}</b>{startYear + i}–{String(startYear + i + 1).slice(2)}</div>
           ))}
           {kid.subjects.map((s) => (
             <div key={s.id} style={{ display: 'contents' }}>
-              <div className="rowname">{s.name}</div>
+              <div className={'rowname' + (hl && hl.r === s.id ? ' hl' : '')}>{s.name}</div>
               {subjectSteps(s, route, writingChoice).map((label, i) => (
-                <Step key={i} label={label} grade={GRADES[i]} currentGrade={GRADES[0]} onInfo={onInfo} />
+                <div key={i} style={{ display: 'flex' }} onMouseEnter={() => setHl({ r: s.id, c: i })} onMouseLeave={() => setHl(null)}>
+                  <Step label={label} grade={GRADES[i]} currentGrade={GRADES[0]} onInfo={onInfo} />
+                </div>
               ))}
             </div>
           ))}
