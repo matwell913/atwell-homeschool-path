@@ -86,5 +86,17 @@ Design canvas with concepts: https://claude.ai/artifact/2wP47jTQ1PyGeRSgcpCWbn (
 - Hallie's and Parks's curriculum and MAP reports
 - Campus choice
 
+## Build status (Dec 2026)
+- **v1 is built**: React + Vite, plain JS. Run with `npm install` then `npm run dev`. The screens are: kid picker, Joshua's home (snapshot, subjects with drill-in, open decisions, focus, views), route map, year plan, writing decision helper, and the shared info modal. Hallie and Parks show "Coming soon" for now.
+- **Data:** `src/data/kids.js` (kids, routes, subjects), `src/data/decisions.js` and `src/data/catalog.js` (descriptions).
+- Theme, route and the "lean this way" choice are saved in localStorage on each device. **Next:** host the app on Netlify with a small shared database (for example Supabase) so Michael and Amanda see the same data.
+- A preview copy is published as a private Claude page: https://claude.ai/artifact/3g4PLKUxaTTmxYPncfVbB2. It isn't updated from this repo, so it may be out of date.
+
+## UI rules from Michael's feedback
+- **Full width**: layouts stretch edge to edge, with no max-width container. The route map scales to fill the width.
+- **Clear interactivity**: everything clickable has a hover state (lift, highlight, sliding arrow), a press state, and a pointer cursor.
+- **No page-transition animations.** Screens, cards, charts and strands appear instantly on navigation. The info modal's small pop-in is the only entrance motion.
+- Michael prefers not to use the terminal. Explain steps simply, or do them for him.
+
 ## Repo
-Private repo on Michael's personal GitHub account (`matwell913`), like his other personal apps. Suggested name: `atwell-homeschool-path`.
+Private repo `matwell913/atwell-homeschool-path` on Michael's personal GitHub, like his other personal apps. His local copy is at `~/atwell-homeschool-path` on his MacBook Air.
